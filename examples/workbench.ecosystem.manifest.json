@@ -1,0 +1,64 @@
+{
+  "name": "workbench",
+  "displayName": "Workbench",
+  "description": "Operator-facing work surface for assembling, inspecting, and repairing ecosystem maps.",
+  "layer": "workbench",
+  "kingdom": "atlas",
+  "responsibility": "Provide the interactive surface where operators inspect manifests, run validators, and coordinate repairs across kingdoms.",
+  "owns": [
+    "workbench UI shell and navigation",
+    "manifest inspection views",
+    "repair workflow orchestration for operators"
+  ],
+  "doesNotOwn": [
+    "canonical manifest schema definitions",
+    "kingdom council policy",
+    "underlying repository source code",
+    "runtime infrastructure provisioning"
+  ],
+  "consumes": [
+    "manifest:ecosystem.manifest.schema.json",
+    "library:shared domain types",
+    "atlas:ecosystem graph assembly API"
+  ],
+  "produces": [
+    "operator repair reports",
+    "validated manifest snapshots for Atlas"
+  ],
+  "dependencies": [
+    "manifest",
+    "library",
+    "atlas"
+  ],
+  "contracts": [
+    "ecosystem.manifest.json",
+    "repair report markdown format"
+  ],
+  "capabilities": [
+    "manifest validation",
+    "cross-repo repair baseline execution",
+    "ecosystem map preview"
+  ],
+  "systems": [
+    "node",
+    "typescript",
+    "vitest"
+  ],
+  "maturity": "alpha",
+  "status": "active",
+  "repositoryUrl": "https://github.com/ecosystem/workbench",
+  "localPath": "~/ecosystem/workbench",
+  "docs": {
+    "readme": "README.md",
+    "architecture": "docs/ARCHITECTURE.md",
+    "repair": "docs/repair/BASELINE_RESULT.md"
+  },
+  "tags": [
+    "workbench",
+    "operator",
+    "atlas",
+    "repair"
+  ],
+  "createdAt": "2026-07-01T00:00:00.000Z",
+  "updatedAt": "2026-07-06T00:00:00.000Z"
+}

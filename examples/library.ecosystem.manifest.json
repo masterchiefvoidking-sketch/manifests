@@ -1,0 +1,57 @@
+{
+  "name": "library",
+  "displayName": "Library",
+  "description": "Shared primitives, types, and reference implementations used across the ecosystem.",
+  "layer": "foundation",
+  "kingdom": "commons",
+  "responsibility": "Publish reusable types, helpers, and reference patterns that other repositories import instead of redefining.",
+  "owns": [
+    "shared TypeScript domain types",
+    "cross-repo utility helpers",
+    "reference implementations for common ecosystem patterns"
+  ],
+  "doesNotOwn": [
+    "repository-specific business logic",
+    "deployment infrastructure",
+    "operator-facing UI",
+    "kingdom governance policy"
+  ],
+  "consumes": [
+    "UNKNOWN"
+  ],
+  "produces": [
+    "@ecosystem/library npm package",
+    "shared JSON schema fragments"
+  ],
+  "dependencies": [
+    "UNKNOWN"
+  ],
+  "contracts": [
+    "semver package API",
+    "shared type export surface"
+  ],
+  "capabilities": [
+    "typed shared primitives",
+    "schema fragment distribution"
+  ],
+  "systems": [
+    "node",
+    "typescript",
+    "npm"
+  ],
+  "maturity": "beta",
+  "status": "active",
+  "repositoryUrl": "https://github.com/ecosystem/library",
+  "localPath": "~/ecosystem/library",
+  "docs": {
+    "readme": "README.md",
+    "contributing": "docs/CONTRIBUTING.md"
+  },
+  "tags": [
+    "foundation",
+    "shared",
+    "types"
+  ],
+  "createdAt": "2026-06-15T00:00:00.000Z",
+  "updatedAt": "2026-07-06T00:00:00.000Z"
+}
