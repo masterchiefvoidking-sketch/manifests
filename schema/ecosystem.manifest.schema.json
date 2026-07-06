@@ -1,0 +1,211 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ecosystem.local/schema/ecosystem.manifest.schema.json",
+  "title": "Ecosystem Manifest",
+  "description": "Standard manifest describing a repository's role, boundaries, and relationships within the personal digital ecosystem.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "displayName",
+    "description",
+    "layer",
+    "kingdom",
+    "responsibility",
+    "owns",
+    "doesNotOwn",
+    "consumes",
+    "produces",
+    "dependencies",
+    "contracts",
+    "capabilities",
+    "systems",
+    "maturity",
+    "status",
+    "repositoryUrl",
+    "localPath",
+    "docs",
+    "tags",
+    "createdAt",
+    "updatedAt"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "description": "Stable machine identifier for the repository."
+    },
+    "displayName": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable repository name."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Short summary of what this repository is."
+    },
+    "layer": {
+      "type": "string",
+      "enum": [
+        "foundation",
+        "infrastructure",
+        "core-system",
+        "kingdom",
+        "machine",
+        "workbench",
+        "provider",
+        "adapter",
+        "application"
+      ],
+      "description": "Architectural layer within the ecosystem."
+    },
+    "kingdom": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Kingdom council or domain this repository belongs to."
+    },
+    "responsibility": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Single-sentence statement of what this repository is responsible for."
+    },
+    "owns": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 3
+      },
+      "description": "Specific capabilities, data, or concerns owned by this repository."
+    },
+    "doesNotOwn": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 3
+      },
+      "description": "Explicit boundaries — what this repository deliberately does not own."
+    },
+    "consumes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Inputs, services, or artifacts consumed. Use UNKNOWN when not yet determined."
+    },
+    "produces": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Outputs or artifacts produced. Use UNKNOWN when not yet determined."
+    },
+    "dependencies": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Explicit repository or system dependencies. Use UNKNOWN when not yet determined."
+    },
+    "contracts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "APIs, schemas, or protocols this repository exposes or honors. Use UNKNOWN when not yet determined."
+    },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Operational capabilities provided. Use UNKNOWN when not yet determined."
+    },
+    "systems": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Runtime systems or platforms involved. Use UNKNOWN when not yet determined."
+    },
+    "maturity": {
+      "type": "string",
+      "enum": [
+        "concept",
+        "prototype",
+        "alpha",
+        "beta",
+        "stable",
+        "trusted",
+        "foundation"
+      ],
+      "description": "Maturity stage of this repository."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "planned",
+        "active",
+        "paused",
+        "maintenance",
+        "deprecated",
+        "archived",
+        "retired"
+      ],
+      "description": "Operational status of this repository."
+    },
+    "repositoryUrl": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Canonical remote URL, or UNKNOWN if not yet assigned."
+    },
+    "localPath": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Expected local checkout path, or UNKNOWN if not yet assigned."
+    },
+    "docs": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Map of documentation keys to relative paths."
+    },
+    "tags": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Discovery tags. Use UNKNOWN when not yet determined."
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp when the manifest was first created."
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp when the manifest was last updated."
+    }
+  }
+}
